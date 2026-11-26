@@ -28,7 +28,7 @@ public:
 private:
     // This reference is provided as a quick way for your editor to
     // access the processor object that created it.
-    TrefferWischHartAudioProcessor& audioProcessor;
+        TrefferWischHartAudioProcessor& audioProcessor;
         WaveformDropZone dropZone;
-    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (TrefferWischHartAudioProcessorEditor)
+        JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (TrefferWischHartAudioProcessorEditor)
 };

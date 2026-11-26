@@ -9,6 +9,7 @@
 #pragma once
 
 #include <JuceHeader.h>
+#include "Wavesets.h"
 
 //==============================================================================
 /**
@@ -30,14 +31,13 @@ public:
 
         void processBlock(juce::AudioBuffer<float> &, juce::MidiBuffer &) override;
 
-        bool loadFile (const juce::File& file);
+        bool updateWavesetData(const juce::File& file);
 
-    std::shared_ptr<const juce::AudioBuffer<float>> getSampleBuffer() const
-    {
-        return std::atomic_load (&sampleBuffer);
-    }
-    double getFileSampleRate() const { return fileSampleRate; }
-    juce::AudioFormatManager& getFormatManager() { return formatManager; }
+        std::shared_ptr<const juce::AudioBuffer<float>> getSampleBuffer();
+
+        double getFileSampleRate();
+
+        juce::AudioFormatManager& getFormatManager();
 
     //==============================================================================
     juce::AudioProcessorEditor* createEditor() override;
@@ -63,9 +63,7 @@ public:
     void setStateInformation (const void* data, int sizeInBytes) override;
 
     private:
-        juce::AudioFormatManager formatManager;
-        std::shared_ptr<juce::AudioBuffer<float>> sampleBuffer;
-        double fileSampleRate = 0.0;
+        Wavesets wavesetData;
     //==============================================================================
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (TrefferWischHartAudioProcessor)
 };

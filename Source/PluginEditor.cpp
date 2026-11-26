@@ -19,7 +19,7 @@ TrefferWischHartAudioProcessorEditor::TrefferWischHartAudioProcessorEditor (Tref
 
     dropZone.onFileDropped = [this] (const juce::File& f)
     {
-        if (! audioProcessor.loadFile (f))
+        if (! audioProcessor.updateWavesetData(f))
             return false;
 
         if (auto buf = audioProcessor.getSampleBuffer())

@@ -23,7 +23,7 @@ TrefferWischHartAudioProcessor::TrefferWischHartAudioProcessor()
       )
 #endif
 {
-    formatManager.registerBasicFormats();
+    wavesetData.registerFormats();
 }
 
 TrefferWischHartAudioProcessor::~TrefferWischHartAudioProcessor()
@@ -95,19 +95,21 @@ void TrefferWischHartAudioProcessor::changeProgramName (int index, const juce::S
 //==============================================================================
 // My Methods
 
-bool TrefferWischHartAudioProcessor::loadFile (const juce::File& file)
-{
-    std::unique_ptr<juce::AudioFormatReader> reader (formatManager.createReaderFor (file));
-    if (reader == nullptr)
-        return false;
+bool TrefferWischHartAudioProcessor::updateWavesetData(const juce::File& file) {
+    return wavesetData.loadFile(file);
+}
 
-    auto newBuffer = std::make_shared<juce::AudioBuffer<float>> ((int) reader->numChannels,
-                                                                 (int) reader->lengthInSamples);
-    reader->read (newBuffer.get(), 0, (int) reader->lengthInSamples, 0, true, true);
+std::shared_ptr<const juce::AudioBuffer<float>> TrefferWischHartAudioProcessor::getSampleBuffer() {
+    return wavesetData.passSampleBuffer();
+}
 
-    fileSampleRate = reader->sampleRate;
-    std::atomic_store (&sampleBuffer, newBuffer); // swap; audio thread keeps its old copy until done
-    return true;
+double TrefferWischHartAudioProcessor::getFileSampleRate() {
+    return wavesetData.passFileSampleRate();
+
+}
+
+juce::AudioFormatManager& TrefferWischHartAudioProcessor::getFormatManager() {
+    return wavesetData.passFormatManager();
 }
 
 //==============================================================================
