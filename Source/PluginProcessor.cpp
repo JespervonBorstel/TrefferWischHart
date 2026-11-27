@@ -112,6 +112,8 @@ juce::AudioFormatManager& TrefferWischHartAudioProcessor::getFormatManager() {
     return wavesetData.passFormatManager();
 }
 
+juce::MidiKeyboardState& TrefferWischHartAudioProcessor::getKeyboardState() noexcept { return keyboardState; }
+
 //==============================================================================
 void TrefferWischHartAudioProcessor::prepareToPlay (double sampleRate, int samplesPerBlock)
 {

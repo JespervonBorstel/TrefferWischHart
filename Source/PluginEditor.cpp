@@ -11,11 +11,15 @@
 
 //==============================================================================
 TrefferWischHartAudioProcessorEditor::TrefferWischHartAudioProcessorEditor (TrefferWischHartAudioProcessor& p)
-    : AudioProcessorEditor (&p), audioProcessor (p), dropZone (p.getFormatManager())
+    : AudioProcessorEditor (&p), audioProcessor (p), dropZone (p.getFormatManager()), keyboard (p.getKeyboardState(), juce::MidiKeyboardComponent::horizontalKeyboard)
 {
     // Make sure that before the constructor has finished, you've set the
     // editor's size to whatever you need it to be.
-    addAndMakeVisible (dropZone);
+    addAndMakeVisible(dropZone);
+
+    // Midi-Keyboard
+    keyboard.setAvailableRange (21, 108);
+    addAndMakeVisible(keyboard);
 
     dropZone.onFileDropped = [this] (const juce::File& f)
     {
@@ -31,7 +35,7 @@ TrefferWischHartAudioProcessorEditor::TrefferWischHartAudioProcessorEditor (Tref
     if (auto buf = audioProcessor.getSampleBuffer())
         dropZone.setBuffer (*buf, audioProcessor.getFileSampleRate());
 
-    setSize (600, 250);
+    setSize (600, 500);
 }
 
 TrefferWischHartAudioProcessorEditor::~TrefferWischHartAudioProcessorEditor()
@@ -50,7 +54,16 @@ void TrefferWischHartAudioProcessorEditor::paint (juce::Graphics& g)
 
 void TrefferWischHartAudioProcessorEditor::resized()
 {
-  // This is generally where you'll want to lay out the positions of any
-  // subcomponents in your editor..
-    dropZone.setBounds (getLocalBounds().reduced (10));
+    auto bounds = getLocalBounds().reduced(10);  // outer margin
+
+    dropZone.setBounds(bounds.removeFromTop(200)); // waveform area
+    bounds.removeFromTop(8);                     // gap
+
+    auto keyboardArea = bounds.removeFromBottom(50); // keyboard height
+    bounds.removeFromBottom(8);                       // gap
+
+    keyboard.setBounds(keyboardArea);
+
+    keyboard.setKeyWidth(
+                         static_cast<float>(keyboardArea.getWidth()) / 52.0f);
 }

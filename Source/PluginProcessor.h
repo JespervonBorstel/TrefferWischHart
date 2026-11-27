@@ -29,16 +29,17 @@ public:
     bool isBusesLayoutSupported (const BusesLayout& layouts) const override;
    #endif
 
-        void processBlock(juce::AudioBuffer<float> &, juce::MidiBuffer &) override;
+  void processBlock(juce::AudioBuffer<float> &, juce::MidiBuffer &) override;
 
-        bool updateWavesetData(const juce::File& file);
+  bool updateWavesetData(const juce::File& file);
 
-        std::shared_ptr<const juce::AudioBuffer<float>> getSampleBuffer();
+  std::shared_ptr<const juce::AudioBuffer<float>> getSampleBuffer();
 
-        double getFileSampleRate();
+  double getFileSampleRate();
 
-        juce::AudioFormatManager& getFormatManager();
+  juce::AudioFormatManager &getFormatManager();
 
+  juce::MidiKeyboardState& getKeyboardState() noexcept;
     //==============================================================================
     juce::AudioProcessorEditor* createEditor() override;
     bool hasEditor() const override;
@@ -62,8 +63,9 @@ public:
     void getStateInformation (juce::MemoryBlock& destData) override;
     void setStateInformation (const void* data, int sizeInBytes) override;
 
-    private:
-        Wavesets wavesetData;
+private:
+  Wavesets wavesetData;
+  juce::MidiKeyboardState keyboardState;
     //==============================================================================
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (TrefferWischHartAudioProcessor)
 };
