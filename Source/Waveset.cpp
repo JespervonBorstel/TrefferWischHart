@@ -15,8 +15,8 @@ Waveset::Waveset(const int startSampleIdx, const int endSampleIdx) {
     endSampleIndex = endSampleIdx;
 }
 
-int Waveset::getStartSampleIndex() { return startSampleIndex; }
-int Waveset::getEndSampleIndex() { return endSampleIndex; }
-int Waveset::getSize() {return endSampleIndex - startSampleIndex; }
+int Waveset::getStartSampleIndex() const { return startSampleIndex; }
+int Waveset::getEndSampleIndex() const { return endSampleIndex; }
+int Waveset::getSize() const {return endSampleIndex - startSampleIndex; }
 void Waveset::setStartSampleIndex(int i) { startSampleIndex = i; }
 void Waveset::setEndSampleIndex(int i) { endSampleIndex = i; }

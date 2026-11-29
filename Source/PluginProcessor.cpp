@@ -7,6 +7,7 @@
 */
 
 #include "PluginProcessor.h"
+#include "Playhead.h"
 #include "PluginEditor.h"
 
 //==============================================================================
@@ -23,7 +24,12 @@ TrefferWischHartAudioProcessor::TrefferWischHartAudioProcessor()
       )
 #endif
 {
-    wavesetData.registerFormats();
+  wavesetData.registerFormats();
+
+  // initialize the Playheads
+  Playheads.reserve(128);
+  for (int i = 0; i < 128; ++i)
+    Playheads.emplace_back(Playhead(wavesetData));
 }
 
 TrefferWischHartAudioProcessor::~TrefferWischHartAudioProcessor()
@@ -159,6 +165,9 @@ void TrefferWischHartAudioProcessor::processBlock (juce::AudioBuffer<float>& buf
     auto totalNumInputChannels  = getTotalNumInputChannels();
     auto totalNumOutputChannels = getTotalNumOutputChannels();
 
+    keyboardState.processNextMidiBuffer(midiMessages, 0,
+                                            buffer.getNumSamples(), true);
+
     // In case we have more outputs than inputs, this code clears any output
     // channels that didn't contain input data, (because these aren't
     // guaranteed to be empty - they may contain garbage).
@@ -174,13 +183,38 @@ void TrefferWischHartAudioProcessor::processBlock (juce::AudioBuffer<float>& buf
     // the samples and the outer loop is handling the channels.
     // Alternatively, you can process the samples with the channels
     // interleaved by keeping the same state.
-    for (int channel = 0; channel < totalNumInputChannels; ++channel)
-    {
-        auto* channelData = buffer.getWritePointer (channel);
+    //
+    auto *channelDataL = buffer.getWritePointer(0);
+    auto *channelDataR = buffer.getWritePointer(1);
 
-        // ..do something to the data...
+    for (int i = 0; i < buffer.getNumSamples(); i++) {
+
+      // handles Midi Messages for the Playheads
+      for (const auto metadata : midiMessages) {
+
+        const auto message = metadata.getMessage();
+
+        if (metadata.samplePosition == i) {
+          if (message.isNoteOn()) {
+            Playheads[message.getNoteNumber()].receiveNoteOn(message.getNoteNumber());
+          }
+          if (message.isNoteOff()) {
+            Playheads[message.getNoteNumber()].receiveNoteOff();
+          }
+        }
+      }
+
+      // Handles dsp for Playheads
+      for (auto& playhead : Playheads) {
+        if (playhead.getIsActive()) {
+          float sample = playhead.processSample();
+          channelDataL[i] += sample;
+          channelDataR[i] += sample;
+        }
+      }
     }
 }
+
 
 //==============================================================================
 bool TrefferWischHartAudioProcessor::hasEditor() const

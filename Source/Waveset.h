@@ -13,9 +13,9 @@
 class Waveset {
     public:
         Waveset(const int startSampleIndex, const int endSampleIndex);
-        int getStartSampleIndex();
-        int getEndSampleIndex();
-        int getSize();
+        int getStartSampleIndex() const;
+        int getEndSampleIndex() const;
+        int getSize() const;
         void setStartSampleIndex(int i);
         void setEndSampleIndex(int i);
 

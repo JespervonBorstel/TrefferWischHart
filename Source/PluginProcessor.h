@@ -10,6 +10,7 @@
 
 #include <JuceHeader.h>
 #include "Wavesets.h"
+#include "Playhead.h"
 
 //==============================================================================
 /**
@@ -66,6 +67,8 @@ public:
 private:
   Wavesets wavesetData;
   juce::MidiKeyboardState keyboardState;
+
+  std::vector<Playhead> Playheads;
     //==============================================================================
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (TrefferWischHartAudioProcessor)
 };

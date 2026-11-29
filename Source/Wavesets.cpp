@@ -9,7 +9,6 @@
 */
 
 #include "Wavesets.h"
-#include <cstdlib>
 
 void Wavesets::registerFormats() {
     formatManager.registerBasicFormats();
@@ -36,14 +35,19 @@ bool Wavesets::loadFile (const juce::File& file)
 }
 
 
-std::shared_ptr<const juce::AudioBuffer<float>> Wavesets::passSampleBuffer()
+std::shared_ptr<const juce::AudioBuffer<float>> Wavesets::passSampleBuffer() const
 {
     return std::atomic_load (&sampleBuffer);
 }
 
-double Wavesets::passFileSampleRate() { return fileSampleRate; }
+double Wavesets::passFileSampleRate() const { return fileSampleRate; }
 
 juce::AudioFormatManager& Wavesets::passFormatManager() { return formatManager; }
+
+const std::vector<std::vector<Waveset>>& Wavesets::getWavesetArrays() const noexcept
+{
+    return wavesetArrays;
+}
 
 //===========================================================================
 

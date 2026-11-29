@@ -17,16 +17,17 @@
 #include <JuceHeader.h>
 
 class Wavesets {
-    public:
+public:
 
-        bool loadFile(const juce::File &file);
+  bool loadFile(const juce::File &file);
 
-        std::shared_ptr<const juce::AudioBuffer<float>> passSampleBuffer();
-        double passFileSampleRate();
-        juce::AudioFormatManager &passFormatManager();
-        void registerFormats();
+  std::shared_ptr<const juce::AudioBuffer<float>> passSampleBuffer() const;
+  double passFileSampleRate() const;
+  juce::AudioFormatManager &passFormatManager();
+  void registerFormats();
+  const std::vector<std::vector<Waveset>> &getWavesetArrays() const noexcept;
 
-    private:
+private:
         juce::AudioFormatManager formatManager;
         std::shared_ptr<juce::AudioBuffer<float>> sampleBuffer;
         double fileSampleRate = 0.0;
