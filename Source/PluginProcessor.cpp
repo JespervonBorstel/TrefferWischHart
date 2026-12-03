@@ -7,8 +7,9 @@
 */
 
 #include "PluginProcessor.h"
-#include "Playhead.h"
 #include "PluginEditor.h"
+
+static const juce::Identifier sampleFileKey { "sampleFile" };
 
 //==============================================================================
 TrefferWischHartAudioProcessor::TrefferWischHartAudioProcessor()
@@ -21,7 +22,8 @@ TrefferWischHartAudioProcessor::TrefferWischHartAudioProcessor()
                       #endif
               .withOutput("Output", juce::AudioChannelSet::stereo(), true)
                      #endif
-      )
+              ),
+               params(apvts)
 #endif
 {
   wavesetData.registerFormats();
@@ -101,8 +103,13 @@ void TrefferWischHartAudioProcessor::changeProgramName (int index, const juce::S
 //==============================================================================
 // My Methods
 
-bool TrefferWischHartAudioProcessor::updateWavesetData(const juce::File& file) {
-    return wavesetData.loadFile(file);
+bool TrefferWischHartAudioProcessor::updateWavesetData(const juce::File &file) {
+    bool isLoadSuccessful = wavesetData.loadFile(file);
+
+    if (isLoadSuccessful)
+        apvts.state.setProperty(sampleFileKey, file.getFullPathName(), nullptr);
+
+    return isLoadSuccessful;
 }
 
 std::shared_ptr<const juce::AudioBuffer<float>> TrefferWischHartAudioProcessor::getSampleBuffer() {
@@ -125,6 +132,8 @@ void TrefferWischHartAudioProcessor::prepareToPlay (double sampleRate, int sampl
 {
     // Use this method as the place to do any pre-playback
     // initialisation that you need..
+    params.prepareToPlay(sampleRate);
+    params.reset();
 }
 
 void TrefferWischHartAudioProcessor::releaseResources()
@@ -183,12 +192,13 @@ void TrefferWischHartAudioProcessor::processBlock (juce::AudioBuffer<float>& buf
     // the samples and the outer loop is handling the channels.
     // Alternatively, you can process the samples with the channels
     // interleaved by keeping the same state.
-    //
+    params.update();
+
     auto *channelDataL = buffer.getWritePointer(0);
     auto *channelDataR = buffer.getWritePointer(1);
 
     for (int i = 0; i < buffer.getNumSamples(); i++) {
-
+      params.smoothen();
       // handles Midi Messages for the Playheads
       for (const auto metadata : midiMessages) {
 
@@ -212,6 +222,10 @@ void TrefferWischHartAudioProcessor::processBlock (juce::AudioBuffer<float>& buf
           channelDataR[i] += sample;
         }
       }
+
+      // last oprations on the sample
+      channelDataL[i] *= params.gain;
+      channelDataR[i] *= params.gain;
     }
 }
 
@@ -233,12 +247,31 @@ void TrefferWischHartAudioProcessor::getStateInformation (juce::MemoryBlock& des
     // You should use this method to store your parameters in the memory block.
     // You could do that either as raw data, or use the XML or ValueTree classes
     // as intermediaries to make it easy to save and load complex data.
+    copyXmlToBinary(*apvts.copyState().createXml(), destData);
 }
 
-void TrefferWischHartAudioProcessor::setStateInformation (const void* data, int sizeInBytes)
+void TrefferWischHartAudioProcessor::setStateInformation(
+    const void* data, int sizeInBytes)
 {
-    // You should use this method to restore your parameters from this memory block,
-    // whose contents will have been created by the getStateInformation() call.
+    auto xml = getXmlFromBinary(data, sizeInBytes);
+
+    if (xml == nullptr || !xml->hasTagName(apvts.state.getType()))
+        return;
+
+    auto restoredState = juce::ValueTree::fromXml(*xml);
+    const auto savedPath =
+        restoredState.getProperty(sampleFileKey).toString();
+
+    apvts.replaceState(restoredState);
+
+    if (savedPath.isEmpty())
+        return; // Clear any previously loaded sample here if needed.
+
+    const juce::File file(savedPath);
+    if (!file.existsAsFile())
+        return; // Keep the saved path so you can report/retry the missing file.
+                //
+    updateWavesetData(file);
 }
 
 //==============================================================================

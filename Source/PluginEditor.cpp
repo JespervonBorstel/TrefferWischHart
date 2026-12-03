@@ -15,7 +15,12 @@ TrefferWischHartAudioProcessorEditor::TrefferWischHartAudioProcessorEditor (Tref
 {
     // Make sure that before the constructor has finished, you've set the
     // editor's size to whatever you need it to be.
+    //
+    // Drag&Drop Fenster
     addAndMakeVisible(dropZone);
+
+    // Knobs
+    addAndMakeVisible(gainKnob);
 
     // Midi-Keyboard
     keyboard.setAvailableRange (21, 108);
@@ -64,6 +69,7 @@ void TrefferWischHartAudioProcessorEditor::resized()
 
     keyboard.setBounds(keyboardArea);
 
-    keyboard.setKeyWidth(
-                         static_cast<float>(keyboardArea.getWidth()) / 52.0f);
+    keyboard.setKeyWidth(static_cast<float>(keyboardArea.getWidth()) / 52.0f);
+
+  gainKnob.setBounds(bounds.removeFromLeft(50));
 }

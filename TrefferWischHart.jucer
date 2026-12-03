@@ -7,6 +7,10 @@
               pluginVSTCategory="kPlugCategSynth" lv2Uri="https://jespersPlugins.de/plugins/Audio_MSG">
   <MAINGROUP id="Hx2GgE" name="TrefferWischHart">
     <GROUP id="{9DAFDBC7-6057-CF13-9F16-42BB01F69BFE}" name="Source">
+      <FILE id="l6glUt" name="RotaryKnob.cpp" compile="1" resource="0" file="Source/RotaryKnob.cpp"/>
+      <FILE id="tKQ2Vn" name="RotaryKnob.h" compile="0" resource="0" file="Source/RotaryKnob.h"/>
+      <FILE id="j6NPOk" name="Parameters.cpp" compile="1" resource="0" file="Source/Parameters.cpp"/>
+      <FILE id="CnQ6wl" name="Parameters.h" compile="0" resource="0" file="Source/Parameters.h"/>
       <FILE id="aZZCyU" name="Playhead.h" compile="0" resource="0" file="Source/Playhead.h"/>
       <FILE id="iphjeV" name="Playhead.cpp" compile="1" resource="0" file="Source/Playhead.cpp"/>
       <FILE id="jIVuuG" name="Waveset.cpp" compile="1" resource="0" file="Source/Waveset.cpp"/>

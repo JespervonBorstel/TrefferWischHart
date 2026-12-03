@@ -12,6 +12,8 @@
 #include <array>
 #include "PluginProcessor.h"
 #include "WaveformDropZone.h"
+#include "Parameters.h"
+#include "RotaryKnob.h"
 
 //==============================================================================
 /**
@@ -32,6 +34,12 @@ private:
         TrefferWischHartAudioProcessor& audioProcessor;
         WaveformDropZone dropZone;
         juce::MidiKeyboardComponent keyboard;
+
+        RotaryKnob gainKnob {"Gain", audioProcessor.apvts, gainParamID};
+
+        juce::AudioProcessorValueTreeState::SliderAttachment attachment {
+        audioProcessor.apvts, gainParamID.getParamID(), gainKnob.slider
+    };
 
         JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (TrefferWischHartAudioProcessorEditor)
 };

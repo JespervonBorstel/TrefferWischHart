@@ -11,6 +11,7 @@
 #include <JuceHeader.h>
 #include "Wavesets.h"
 #include "Playhead.h"
+#include "Parameters.h"
 
 //==============================================================================
 /**
@@ -64,9 +65,16 @@ public:
     void getStateInformation (juce::MemoryBlock& destData) override;
     void setStateInformation (const void* data, int sizeInBytes) override;
 
+  juce::AudioProcessorValueTreeState apvts{*this, nullptr, "Parameters",
+                                           Parameters::createParameterLayout()};
+
+
 private:
+
+  Parameters params;
   Wavesets wavesetData;
   juce::MidiKeyboardState keyboardState;
+
 
   std::vector<Playhead> Playheads;
     //==============================================================================

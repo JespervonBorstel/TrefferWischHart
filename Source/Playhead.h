@@ -38,6 +38,8 @@ class Playhead {
 
       private:
         bool isActive = false;
+
+        // bool for making shure the last waveset is finished after NoteOff is received
         bool markedForNoteOff = false;
         double sampleBufferIndex = 0;
 
