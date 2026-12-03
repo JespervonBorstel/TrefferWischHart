@@ -21,6 +21,7 @@ TrefferWischHartAudioProcessorEditor::TrefferWischHartAudioProcessorEditor (Tref
 
     // Knobs
     addAndMakeVisible(gainKnob);
+    addAndMakeVisible(stepKnob);
 
     // Midi-Keyboard
     keyboard.setAvailableRange (21, 108);
@@ -71,5 +72,6 @@ void TrefferWischHartAudioProcessorEditor::resized()
 
     keyboard.setKeyWidth(static_cast<float>(keyboardArea.getWidth()) / 52.0f);
 
-  gainKnob.setBounds(bounds.removeFromLeft(50));
+    gainKnob.setBounds(bounds.removeFromLeft(gainKnob.getWidth() + 2));
+    stepKnob.setBounds(bounds.removeFromLeft(stepKnob.getWidth() + 2));
 }

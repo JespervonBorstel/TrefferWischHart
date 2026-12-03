@@ -9,7 +9,6 @@
 #pragma once
 
 #include <JuceHeader.h>
-#include <array>
 #include "PluginProcessor.h"
 #include "WaveformDropZone.h"
 #include "Parameters.h"
@@ -31,15 +30,15 @@ public:
 private:
     // This reference is provided as a quick way for your editor to
     // access the processor object that created it.
-        TrefferWischHartAudioProcessor& audioProcessor;
-        WaveformDropZone dropZone;
-        juce::MidiKeyboardComponent keyboard;
+  TrefferWischHartAudioProcessor& audioProcessor;
+  WaveformDropZone dropZone;
+  juce::MidiKeyboardComponent keyboard;
 
-        RotaryKnob gainKnob {"Gain", audioProcessor.apvts, gainParamID};
+  RotaryKnob gainKnob{"Gain", audioProcessor.apvts, gainParamID};
+  RotaryKnob stepKnob {"Step", audioProcessor.apvts, stepParamID};
 
-        juce::AudioProcessorValueTreeState::SliderAttachment attachment {
-        audioProcessor.apvts, gainParamID.getParamID(), gainKnob.slider
-    };
+  juce::AudioProcessorValueTreeState::SliderAttachment attachment{
+      audioProcessor.apvts, gainParamID.getParamID(), gainKnob.slider};
 
-        JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (TrefferWischHartAudioProcessorEditor)
+  JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (TrefferWischHartAudioProcessorEditor)
 };

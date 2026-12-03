@@ -22,19 +22,19 @@ class Playhead {
         explicit Playhead(const Wavesets& source) : wavesets(source) {};
         void setIsActive(bool activeBool);
         void setSampleBufferIndex(double i);
-        void setWavesetArrayIndex(int i);
+        void setWavesetArrayIndex(float i);
         void setReadChannel(int channel);
 
 
         bool getIsActive();
         double getSampleBufferIndex();
-        int getWavesetArrayIndex();
+        float getWavesetArrayIndex();
         int getReadChannel();
 
         void receiveNoteOn(int note);
         void receiveNoteOff();
 
-        float processSample();
+        float processSample(float step);
 
       private:
         bool isActive = false;
@@ -45,7 +45,11 @@ class Playhead {
 
         // if Stereo at somepoint I need to find a logic for setting this
         int readChannel = 0;
-        int wavesetArrayIndex = 0;
+        float rootWavesetArrayIndex = 0;
 
-        const Wavesets& wavesets;
+  float currentWavesetArrayIndex = 0;
+
+        const Wavesets &wavesets;
+
+
 };

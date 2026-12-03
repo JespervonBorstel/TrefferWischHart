@@ -217,7 +217,7 @@ void TrefferWischHartAudioProcessor::processBlock (juce::AudioBuffer<float>& buf
       // Handles dsp for Playheads
       for (auto& playhead : Playheads) {
         if (playhead.getIsActive()) {
-          float sample = playhead.processSample();
+          float sample = playhead.processSample(params.step);
           channelDataL[i] += sample;
           channelDataR[i] += sample;
         }
